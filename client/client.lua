@@ -2,6 +2,7 @@ local pedModel = Config.Peds.pedModel
 local vehicleModel = "adder"
 local vehiclespawned = false
 local player = PlayerPedId()
+local wasInVehicle = false
 
 
 local function delivernpc()
@@ -19,10 +20,22 @@ RegisterCommand("Arre", function()
     else
         print("Vehicle already spawned")
     end
-    local pedCoords = GetEntityCoords(PlayerPedId())
-    local dst = #(GetEntityCoords(pedCoords) - pedCoords)
+end)
 
-    
+CreateThread(function()
+    while true do
+        Wait(0)
+        -- local pedCoords = GetEntityCoords(PlayerPedId())
+        -- local dst = #(GetEntityCoords(pedCoords) - pedCoords)
+
+        local inVehicle = IsPedInAnyVehicle(player, false)
+        if inVehicle and not wasInVehicle then
+            print("inne i bilen")
+            wasInVehicle = true
+        elseif wasInVehicle and not inVehicle then
+            wasInVehicle = false
+        end
+    end
 end)
 
 
