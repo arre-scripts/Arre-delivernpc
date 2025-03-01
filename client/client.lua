@@ -1,5 +1,5 @@
 local pedModel = Config.Peds.pedModel
-local vehicleModel = "adder"
+local vehicleModel = "cog552"
 local vehiclespawned = false
 local player = PlayerPedId()
 local wasInVehicle = false
@@ -14,7 +14,7 @@ end
 RegisterCommand("Arre", function()
     if not vehiclespawned then
     loadmodels(vehicleModel)
-    local vehicle = CreateVehicle("adder", GetEntityCoords(player), GetEntityHeading(player), true, false)
+    local vehicle = CreateVehicle("cog552", GetEntityCoords(player), GetEntityHeading(player), true, false)
     SetPedIntoVehicle(PlayerPedId(), vehicle, 0)
     vehiclespawned = true
     else
@@ -24,16 +24,21 @@ end)
 
 CreateThread(function()
     while true do
-        Wait(0)
-        -- local pedCoords = GetEntityCoords(PlayerPedId())
-        -- local dst = #(GetEntityCoords(pedCoords) - pedCoords)
+        Wait(1)
+        local playerCoords = GetEntityCoords(Config.Peds.pedMode)
+        local dst = #(GetEntityCoords(PlayerPedId()) - playerCoords)
 
         local inVehicle = IsPedInAnyVehicle(player, false)
         if inVehicle and not wasInVehicle then
-            print("inne i bilen")
+            print("In the car")
+            print(dst, GetEntityCoords(PlayerPedId()))
+            if dst < 3 then
+                print("Du är nära nu")
             wasInVehicle = true
         elseif wasInVehicle and not inVehicle then
+            print("Outside")
             wasInVehicle = false
+            end
         end
     end
 end)
